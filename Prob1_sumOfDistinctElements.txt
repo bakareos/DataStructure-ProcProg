@@ -1,0 +1,47 @@
+//Sum of Distinct Elements in 2 sets of array
+ALGORITHM sumOfDistinctElements
+
+START
+//Declare Variables
+VAR
+    set1 : ARRAY OF INTEGER := [3, 1, 7, 9]
+    set2 : ARRAY OF INTEGER := [2, 4, 1, 9, 3]
+    sum : INTEGER := 0
+    i, j : INTEGER
+    found : BOOLEAN
+
+// Step 1: Process elements in Array set1
+FOR i FROM 0 TO length(set1) - 1 DO
+    found := FALSE
+    // Check if set1[i] is in set2
+    FOR j FROM 0 TO length(set2) - 1 DO
+        IF set1[i] = set2[j] THEN
+            found := TRUE
+            BREAK
+        END_IF
+    END_FOR
+    // If not in set2, add to sum
+    IF found = FALSE THEN
+        sum := sum + set1[i]
+    END_IF
+END_FOR
+
+// Step 2: Process elements in set2 Array
+FOR i FROM 0 TO length(set2) - 1 DO
+    found := FALSE
+    // Check if set2[i] is in set1
+    FOR j FROM 0 TO length(set1) - 1 DO
+        IF set2[i] = set1[j] THEN
+            found := TRUE
+            BREAK
+        END_IF
+    END_FOR
+    // If not in set1, add to sum
+    IF found = FALSE THEN
+        sum := sum + set2[i]
+    END_IF
+END_FOR
+
+// Step 3 - Print result
+PRINT sum
+END
